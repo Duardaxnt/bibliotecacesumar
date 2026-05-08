@@ -1,0 +1,4 @@
+bean\LivroBean.class
+controller\LivroServlet.class
+model\Livro.class
+dao\LivroDAO.class

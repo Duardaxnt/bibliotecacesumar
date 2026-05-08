@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets">
+<h:head>
+    <meta charset="UTF-8" />
+    <title>Cadastro de Livro JSF</title>
+    <link rel="stylesheet" href="#{request.contextPath}/css/style.css" />
+</h:head>
+<h:body>
+    <div class="container">
+        <h1 class="titulo">Cadastro de Livro via JSF</h1>
+
+        <h:form>
+            <h:messages globalOnly="true" layout="table" styleClass="mensagens" infoClass="mensagens" errorClass="mensagens" />
+
+            <div class="form-group">
+                <h:outputLabel for="titulo" value="Título" styleClass="field-label" />
+                <h:inputText id="titulo" value="#{livroBean.livro.titulo}" styleClass="input-text" />
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="autor" value="Autor" styleClass="field-label" />
+                <h:inputText id="autor" value="#{livroBean.livro.autor}" styleClass="input-text" />
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="ano" value="Ano de Publicação" styleClass="field-label" />
+                <h:inputText id="ano" value="#{livroBean.anoPublicacaoTexto}" styleClass="input-text" />
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="isbn" value="ISBN" styleClass="field-label" />
+                <h:inputText id="isbn" value="#{livroBean.livro.isbn}" maxlength="13" styleClass="input-text" />
+            </div>
+
+            <div class="button-row">
+                <h:commandButton value="Salvar Livro" action="#{livroBean.salvar}" styleClass="btn btn-primary" />
+                <h:outputLink value="#{request.contextPath}/index.jsp" styleClass="btn btn-secondary">Voltar ao início</h:outputLink>
+                <h:outputLink value="#{request.contextPath}/LivroServlet?acao=listar" styleClass="btn btn-secondary">Ver listagem JSP</h:outputLink>
+            </div>
+        </h:form>
+
+        <h:panelGroup rendered="#{not empty livroBean.livros}">
+            <h:form>
+                <h:dataTable value="#{livroBean.livros}" var="livro" styleClass="tabela"
+                             headerClass="cabecalho" rowClasses="linha">
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        <h:outputText value="#{livro.id}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Título</f:facet>
+                        <h:outputText value="#{livro.titulo}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Autor</f:facet>
+                        <h:outputText value="#{livro.autor}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Ano</f:facet>
+                        <h:outputText value="#{livro.anoPublicacao}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">ISBN</f:facet>
+                        <h:outputText value="#{livro.isbn}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Ação</f:facet>
+                        <h:commandButton value="Excluir" action="#{livroBean.excluir(livro.id)}" styleClass="excluir" />
+                    </h:column>
+                </h:dataTable>
+            </h:form>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{empty livroBean.livros}">
+            <p class="sem-registros">Nenhum livro cadastrado até o momento.</p>
+        </h:panelGroup>
+    </div>
+</h:body>
+</html>

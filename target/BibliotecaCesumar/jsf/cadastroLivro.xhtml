@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets">
+<h:head>
+    <meta charset="UTF-8" />
+    <title>Cadastro de Livro JSF</title>
+    <style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef3f8;
+            margin: 0;
+            padding: 40px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+        .titulo {
+            color: #1f4e79;
+            margin-top: 0;
+        }
+        .campo {
+            margin-top: 15px;
+        }
+        .rotulo {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .entrada {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #c5ced8;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .botao {
+            margin-top: 20px;
+            padding: 12px 18px;
+            background-color: #1f4e79;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .botao:hover {
+            background-color: #163955;
+        }
+        .mensagens {
+            margin: 15px 0;
+            color: #b42318;
+        }
+        .links {
+            margin-top: 20px;
+        }
+        .links a {
+            margin-right: 15px;
+            color: #1f4e79;
+            text-decoration: none;
+        }
+        .tabela {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+        .tabela th, .tabela td {
+            padding: 12px;
+            border-bottom: 1px solid #d9e2ec;
+            text-align: left;
+        }
+        .tabela th {
+            background-color: #1f4e79;
+            color: white;
+        }
+        .sem-registros {
+            margin-top: 20px;
+            color: #555555;
+        }
+        .excluir {
+            padding: 8px 12px;
+            background-color: #b42318;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</h:head>
+<h:body>
+    <div class="container">
+        <h1 class="titulo">Cadastro de Livro via JSF</h1>
+
+        <h:form>
+            <h:messages globalOnly="true" layout="table" styleClass="mensagens" infoClass="mensagens" errorClass="mensagens" />
+
+            <div class="campo">
+                <h:outputLabel for="titulo" value="Título" styleClass="rotulo" />
+                <h:inputText id="titulo" value="#{livroBean.livro.titulo}" styleClass="entrada" />
+            </div>
+
+            <div class="campo">
+                <h:outputLabel for="autor" value="Autor" styleClass="rotulo" />
+                <h:inputText id="autor" value="#{livroBean.livro.autor}" styleClass="entrada" />
+            </div>
+
+            <div class="campo">
+                <h:outputLabel for="ano" value="Ano de Publicação" styleClass="rotulo" />
+                <h:inputText id="ano" value="#{livroBean.anoPublicacaoTexto}" styleClass="entrada" />
+            </div>
+
+            <div class="campo">
+                <h:outputLabel for="isbn" value="ISBN" styleClass="rotulo" />
+                <h:inputText id="isbn" value="#{livroBean.livro.isbn}" maxlength="13" styleClass="entrada" />
+            </div>
+
+            <h:commandButton value="Salvar Livro" action="#{livroBean.salvar}" styleClass="botao" />
+
+            <div class="links">
+                <h:outputLink value="#{request.contextPath}/index.jsp">Voltar ao início</h:outputLink>
+                <h:outputLink value="#{request.contextPath}/LivroServlet?acao=listar">Ver listagem JSP</h:outputLink>
+            </div>
+        </h:form>
+
+        <h:panelGroup rendered="#{not empty livroBean.livros}">
+            <h:form>
+                <h:dataTable value="#{livroBean.livros}" var="livro" styleClass="tabela"
+                             headerClass="cabecalho" rowClasses="linha">
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        <h:outputText value="#{livro.id}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Título</f:facet>
+                        <h:outputText value="#{livro.titulo}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Autor</f:facet>
+                        <h:outputText value="#{livro.autor}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Ano</f:facet>
+                        <h:outputText value="#{livro.anoPublicacao}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">ISBN</f:facet>
+                        <h:outputText value="#{livro.isbn}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Ação</f:facet>
+                        <h:commandButton value="Excluir" action="#{livroBean.excluir(livro.id)}" styleClass="excluir" />
+                    </h:column>
+                </h:dataTable>
+            </h:form>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{empty livroBean.livros}">
+            <p class="sem-registros">Nenhum livro cadastrado até o momento.</p>
+        </h:panelGroup>
+    </div>
+</h:body>
+</html>

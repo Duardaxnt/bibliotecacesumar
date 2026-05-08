@@ -1,0 +1,351 @@
+/* Global layout */
+:root {
+  color-scheme: light;
+  font-family: Inter, 'Segoe UI', Ubuntu, sans-serif;
+  color: #253141;
+  background-color: #eef2f7;
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top center, rgba(64, 124, 255, 0.18), transparent 36%),
+              linear-gradient(180deg, #f8fbff 0%, #eef2f7 45%, #e9eef6 100%);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(15, 34, 59, 0.08);
+  padding: 32px;
+}
+
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(2rem, 1.8vw, 2.8rem);
+  letter-spacing: -0.03em;
+  color: #1f4d74;
+}
+
+.page-subtitle {
+  margin: 10px 0 0;
+  color: #526174;
+  max-width: 760px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.feature-card {
+  background: #f8fbff;
+  border: 1px solid rgba(31, 77, 116, 0.08);
+  border-radius: 24px;
+  padding: 24px;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.feature-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: #1f4d74;
+}
+
+.feature-card p {
+  margin: 0;
+  color: #4b5968;
+  line-height: 1.65;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary {
+  background: #1f4d74;
+  color: #ffffff;
+  box-shadow: 0 14px 24px rgba(31, 77, 116, 0.18);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  background: #163955;
+}
+
+.btn-secondary {
+  background: rgba(31, 77, 116, 0.08);
+  color: #1f4d74;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  background: rgba(31, 77, 116, 0.16);
+}
+
+.form-grid {
+  display: grid;
+  gap: 22px;
+}
+
+.form-group {
+  display: grid;
+  gap: 10px;
+}
+
+.form-group label,
+.form-group .field-label {
+  font-weight: 700;
+  color: #324056;
+}
+
+.input-text,
+.textarea,
+.select {
+  width: 100%;
+  min-height: 46px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #d8dee7;
+  background: #fbfdff;
+  color: #24324d;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-text:focus,
+.textarea:focus,
+.select:focus {
+  border-color: #5b8cff;
+  box-shadow: 0 0 0 4px rgba(91, 140, 255, 0.14);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.table,
+.tabela {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 16px;
+  min-width: 640px;
+}
+
+.table th,
+.table td,
+.tabela th,
+.tabela td {
+  padding: 18px 20px;
+  text-align: left;
+}
+
+.table thead th,
+.tabela thead th {
+  background: transparent;
+  color: #6a7b8f;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #e3e9f2;
+}
+
+.table tbody tr,
+.tabela tbody tr {
+  box-shadow: 0 18px 40px rgba(15, 34, 59, 0.06);
+  background: #ffffff;
+  border-radius: 20px;
+}
+
+.table tbody tr td,
+.tabela tbody tr td {
+  border: none;
+  background: transparent;
+}
+
+.table tbody tr:first-child td:first-child,
+.table tbody tr:last-child td:first-child,
+.tabela tbody tr:first-child td:first-child,
+.tabela tbody tr:last-child td:first-child {
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+}
+
+.table tbody tr:first-child td:last-child,
+.table tbody tr:last-child td:last-child,
+.tabela tbody tr:first-child td:last-child,
+.tabela tbody tr:last-child td:last-child {
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.table tbody tr:hover,
+.tabela tr.linha:hover,
+.tabela tr:hover {
+  background: #f8fbff;
+}
+
+.table td,
+.tabela td {
+  background: #ffffff;
+}
+
+.cabecalho {
+  background: #1f4d74 !important;
+  color: #ffffff !important;
+}
+
+.excluir,
+.btn-excluir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: transparent;
+  color: #1f4d74;
+  text-decoration: none;
+  border: 1px solid rgba(31, 77, 116, 0.14);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.excluir:hover,
+.btn-excluir:hover {
+  background: rgba(31, 77, 116, 0.08);
+  border-color: rgba(31, 77, 116, 0.24);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.action-buttons .btn {
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
+.mensagens {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #fde7e7;
+  color: #9f1d26;
+}
+
+.sem-registros {
+  margin-top: 20px;
+  color: #555555;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #eef7ff;
+  color: #1f4d74;
+  font-weight: 600;
+}
+
+.alert {
+  padding: 16px 20px;
+  border-radius: 16px;
+  margin-top: 20px;
+}
+
+.alert-success {
+  background: #e8f5ee;
+  color: #165d3f;
+}
+
+.alert-error,
+.mensagem-erro {
+  background: #fde7e7;
+  color: #9f1d26;
+}
+
+.mensagem-sucesso {
+  background: #e8f5ee;
+  color: #165d3f;
+  padding: 16px 18px;
+  border-radius: 16px;
+  margin-top: 20px;
+}
+
+.footer {
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid #dee4ee;
+  color: #5b6b7d;
+}
+
+.footer small {
+  display: block;
+  color: #778299;
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding: 24px 16px;
+  }
+  .card {
+    padding: 24px;
+  }
+  .button-row {
+    flex-direction: column;
+  }
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
